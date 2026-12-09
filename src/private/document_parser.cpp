@@ -1396,6 +1396,20 @@ namespace adm {
         NodePtr node) {
       AudioProgrammeReferenceScreen screen;
       setOptionalAttribute<CoordinateMode>(node, "coordinateMode", screen);
+      setOptionalAttribute<ScreenAspectRatio>(node, "aspectRatio", screen);
+      if (auto centre = detail::findElement(node, "screenCentrePosition")) {
+        setOptionalAttribute<ScreenCentreAzimuth>(centre, "azimuth", screen);
+        setOptionalAttribute<ScreenCentreElevation>(centre, "elevation",
+                                                    screen);
+        setOptionalAttribute<ScreenCentreDistance>(centre, "distance", screen);
+        setOptionalAttribute<ScreenCentreX>(centre, "X", screen);
+        setOptionalAttribute<ScreenCentreY>(centre, "Y", screen);
+        setOptionalAttribute<ScreenCentreZ>(centre, "Z", screen);
+      }
+      if (auto width = detail::findElement(node, "screenWidth")) {
+        setOptionalAttribute<ScreenWidthAzimuth>(width, "azimuth", screen);
+        setOptionalAttribute<ScreenWidthX>(width, "X", screen);
+      }
       return screen;
     }
 
